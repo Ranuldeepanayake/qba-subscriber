@@ -1,5 +1,48 @@
+import "./Home.css";
+import "./Table.css";
+
 function Home() {
-  return <h1>Home Page</h1>;
+  return( 
+    <div className="container">
+      <div className="section left">
+        <Table />
+      </div>
+      <div className="section right">Right Section</div>
+    </div>
+  )
+}
+
+function Table() {
+  const rows = [
+    { col1: "Row 1 — Column A", col2: "Row 1 — Column B" },
+    { col1: "Row 2 — Column A", col2: "Row 2 — Column B" },
+    { col1: "Row 3 — Column A", col2: "Row 3 — Column B" },
+    { col1: "Row 4 — Column A", col2: "Row 4 — Column B" },
+    { col1: "Row 5 — Column A", col2: "Row 5 — Column B" },
+  ];
+
+
+  return (
+    <div className="two-col-table-wrapper">
+      <table className="two-col-table" aria-label="Two column table">
+        <thead>
+          <tr>
+          <th>Key</th>
+          <th>Value</th>
+        </tr>
+        </thead>
+        <tbody>
+          {rows.map((row, idx) => (
+            <tr key={idx}>
+              <td>{row.col1}</td>
+              <td>{row.col2}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+
 }
 
 export default Home;
